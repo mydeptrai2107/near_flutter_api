@@ -7,8 +7,16 @@ class AccessKey {
 
   static AccessKey fromJson(json) {
     if (json['nonce'] == null) {
-      return AccessKey(json['block_hash'], json['block_height'], -1);
+      return AccessKey(
+        json['block_hash'] ?? '',
+        json['block_height'] ?? 0,
+        -1,
+      );
     }
-    return AccessKey(json['block_hash'], json['block_height'], json['nonce']);
+    return AccessKey(
+      json['block_hash'] ?? '',
+      json['block_height'] ?? 0,
+      json['nonce'] ?? 0,
+    );
   }
 }

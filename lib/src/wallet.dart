@@ -8,11 +8,10 @@ class Wallet {
   Wallet(this.walletURL);
 
   /// Requests function access key
-  connect(contractId, successURL, failureURL, publicKey) async {
-    String url = '$walletURL&success_url=$successURL'
-        '&failure_url=$failureURL'
-        '&contract_id=$contractId&public_key=ed25519:'
-        '$publicKey';
+  connect(successURL, failureURL) async {
+    String url = '${walletURL}success_url=$successURL'
+        '&failure_url=$failureURL';
+
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
   }
 

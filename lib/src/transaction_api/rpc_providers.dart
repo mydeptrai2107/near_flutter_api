@@ -41,7 +41,7 @@ abstract class RPCProvider {
         await http.post(Uri.parse(providerURL), headers: headers, body: body);
 
     dynamic jsonBody = jsonDecode(responseData.body);
-    return AccessKey.fromJson(jsonBody['result']);
+    return AccessKey.fromJson(jsonBody['result'] ?? {});
   }
 
   /// Calls near RPC API's broadcast_tx_commit to broadcast the transaction and waits until transaction is fully complete.
